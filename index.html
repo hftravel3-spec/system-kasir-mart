@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasir Mini Market</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginView" class="login">
+  <div class="card">
+    <h1>Kasir <span>Mini Market</span></h1>
+    <input id="email" type="email" placeholder="Email kasir">
+    <input id="password" type="password" placeholder="Password">
+    <button id="btnLogin" class="btn red">Masuk</button>
+    <p id="loginMsg" class="msg"></p>
+  </div>
+</section>
+
+<!-- APLIKASI -->
+<div id="appView" hidden>
+  <header>
+    <b>🛒 Kasir Mini Market</b>
+    <nav>
+      <button class="tab active" data-tab="kasir">Kasir</button>
+      <button class="tab" data-tab="produk">Produk</button>
+      <button class="tab" data-tab="laporan">Laporan</button>
+    </nav>
+    <span><span id="userInfo"></span> <button id="btnLogout" class="btn small">Keluar</button></span>
+  </header>
+
+  <!-- KASIR -->
+  <main id="tab-kasir" class="pane two-col">
+    <section>
+      <input id="search" placeholder="Scan barcode / cari nama produk lalu Enter" autofocus>
+      <div id="productGrid" class="grid"></div>
+    </section>
+    <aside class="cart">
+      <h2>Keranjang</h2>
+      <table><thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="cartBody"></tbody></table>
+      <div class="sum"><span>Total</span><b id="total">Rp0</b></div>
+      <div class="sum small"><span>PPN 11% (sudah termasuk)</span><span id="tax">Rp0</span></div>
+      <select id="method"><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="debit">Debit</option></select>
+      <input id="paid" type="number" min="0" placeholder="Uang diterima">
+      <div class="sum"><span>Kembalian</span><b id="change">Rp0</b></div>
+      <button id="btnPay" class="btn red">BAYAR</button>
+      <button id="btnClear" class="btn">Batalkan</button>
+      <p id="payMsg" class="msg"></p>
+    </aside>
+  </main>
+
+  <!-- PRODUK -->
+  <main id="tab-produk" class="pane" hidden>
+    <div class="form-row">
+      <input id="pId" type="hidden">
+      <input id="pBarcode" placeholder="Barcode">
+      <input id="pName" placeholder="Nama produk">
+      <input id="pCat" placeholder="Kategori">
+      <input id="pPrice" type="number" placeholder="Harga">
+      <input id="pStock" type="number" placeholder="Stok">
+      <button id="btnSaveProduct" class="btn blue">Simpan</button>
+    </div>
+    <p id="prodMsg" class="msg"></p>
+    <table><thead><tr><th>Barcode</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr></thead>
+      <tbody id="prodBody"></tbody></table>
+  </main>
+
+  <!-- LAPORAN -->
+  <main id="tab-laporan" class="pane" hidden>
+    <div class="form-row">
+      <input id="repDate" type="date">
+      <button id="btnReport" class="btn blue">Tampilkan</button>
+      <b id="repTotal"></b>
+    </div>
+    <table><thead><tr><th>Invoice</th><th>Waktu</th><th>Metode</th><th>Total</th></tr></thead>
+      <tbody id="repBody"></tbody></table>
+  </main>
+</div>
+
+<!-- STRUK -->
+<dialog id="receipt"><pre id="receiptText"></pre>
+  <button class="btn" onclick="window.print()">Cetak</button>
+  <button class="btn red" onclick="document.getElementById('receipt').close()">Tutup</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
