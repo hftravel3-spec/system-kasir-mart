@@ -1,6 +1,6 @@
 // ====== KONFIGURASI SUPABASE (ganti dengan milik Anda) ======
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://yvgakseboiutnflyxdtq.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Z2Frc2Vib2l1dG5mbHl4ZHRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMTg1NDIsImV4cCI6MjExMjY5NDU0Mn0.yDQgTbUD9lLYVWkkJetWkJ2EPLOLJSPMmU2HuUrfObs';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
